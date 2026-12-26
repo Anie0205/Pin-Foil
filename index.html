@@ -1,0 +1,928 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pin &amp; Foil — Anti-Scam Travel Maps &amp; 1-Page Field Sheets</title>
+  <meta name="description" content="Color-coded Google Maps pin lists and 1-page anti-scam travel cheat sheets with 2026 fare benchmarks. No sponsored spots, no bloated ebooks." />
+  <meta property="og:title" content="Pin &amp; Foil — Travel Maps &amp; Anti-Scam Cheat Sheets" />
+  <meta property="og:description" content="Skip the 6-hour Reddit rabbit hole. Google Maps lists + 1-page printable PDFs with realistic 2026 prices and scam alerts." />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #F4EFE6;
+      --paper: #FAF7F2;
+      --ink: #181715;
+      --muted: #686259;
+      --line: rgba(24, 23, 21, 0.14);
+      --line-strong: rgba(24, 23, 21, 0.85);
+      --accent: #B85D32;
+      --olive: #30473F;
+      --crimson: #8B2626;
+      --radius: 2px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background-color: var(--bg);
+      background-image: radial-gradient(rgba(24, 23, 21, 0.03) 1px, transparent 0);
+      background-size: 24px 24px;
+      color: var(--ink);
+      font-family: 'Inter', -apple-system, sans-serif;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; color: inherit; }
+
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 0 32px; }
+
+    /* Sticky Nav */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(244, 239, 230, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line-strong);
+    }
+    .nav {
+      height: 68px;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+    }
+    .nav-left, .nav-right {
+      display: flex;
+      gap: 24px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+    .nav-right { justify-content: flex-end; align-items: center; }
+    .nav a:hover { color: var(--accent); }
+    .brand {
+      font-family: 'Instrument Serif', serif;
+      font-size: 30px;
+      letter-spacing: -0.02em;
+      text-align: center;
+    }
+    .brand em { color: var(--accent); font-style: italic; }
+
+    /* Hero */
+    .hero {
+      padding: 84px 0 64px;
+      display: grid;
+      grid-template-columns: 1.35fr 0.65fr;
+      gap: 48px;
+      align-items: end;
+      border-bottom: 1px solid var(--line-strong);
+    }
+    .eyebrow {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--accent);
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .eyebrow::before {
+      content: "";
+      width: 24px;
+      height: 1px;
+      background: var(--accent);
+    }
+    h1 {
+      font-family: 'Instrument Serif', serif;
+      font-size: clamp(48px, 6vw, 80px);
+      font-weight: 400;
+      line-height: 0.95;
+      letter-spacing: -0.025em;
+    }
+    h1 em { font-style: italic; color: var(--accent); }
+    .hero-side {
+      border-left: 1px solid var(--line);
+      padding-left: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .hero-side p {
+      font-size: 14.5px;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+    .hero-note {
+      border-top: 1px solid var(--line);
+      padding-top: 14px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10.5px;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 13px 22px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      border: 1px solid var(--ink);
+      background: var(--ink);
+      color: var(--bg);
+      cursor: pointer;
+      transition: all 0.18s ease;
+      border-radius: var(--radius);
+    }
+    .btn:hover { background: var(--accent); border-color: var(--accent); }
+    .btn-outline { background: transparent; color: var(--ink); }
+    .btn-outline:hover { background: var(--ink); color: var(--bg); }
+
+    /* Toolbar */
+    .toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 28px 0;
+      border-bottom: 1px solid var(--line);
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+    .tab {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 8px 14px;
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--muted);
+      cursor: pointer;
+      border-radius: var(--radius);
+      transition: all 0.15s ease;
+    }
+    .tab:hover { color: var(--ink); border-color: var(--line); }
+    .tab.active {
+      background: var(--ink);
+      color: var(--bg);
+      border-color: var(--ink);
+    }
+    .count {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    /* 3-Column Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      padding: 36px 0 72px;
+    }
+    .card {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+    .card:hover {
+      transform: translateY(-3px);
+      border-color: var(--ink);
+      box-shadow: 0 14px 28px -18px rgba(24, 23, 21, 0.28);
+    }
+    .card-visual {
+      position: relative;
+      height: 176px;
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--line);
+      background-color: #EDE6D8;
+      background-image:
+        linear-gradient(to right, rgba(24,23,21,0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(24,23,21,0.05) 1px, transparent 1px);
+      background-size: 20px 20px;
+      overflow: hidden;
+    }
+    .card-visual.sea { background-color: #E7E9E2; }
+    .card-visual.india { background-color: #EFE5D8; }
+    .card-visual.japan { background-color: #E5E7EA; }
+    .card-visual.pdf { background-color: #EAE4D9; }
+    .card-visual.bundle { background-color: #1D1C19; color: #F4EFE6; }
+
+    .card-photo {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 0;
+      transition: transform 0.35s ease;
+    }
+    .card:hover .card-photo { transform: scale(1.04); }
+    .card-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(24,23,21,0.62) 0%, rgba(24,23,21,0.22) 45%, rgba(24,23,21,0.72) 100%);
+      z-index: 1;
+    }
+    .card-visual.has-photo { color: #FAF7F2; }
+    .card-visual.has-photo .visual-tag { color: #F3B391; }
+    .card-visual.has-photo .pin-legend,
+    .card-visual.has-photo .visual-coords { color: rgba(250,247,242,0.88); opacity: 1; }
+
+    .card-visual > *:not(.card-photo):not(.card-scrim) {
+      position: relative;
+      z-index: 2;
+    }
+
+    .card-visual.bundle .visual-tag { color: #E29570; }
+    .card-visual.bundle .pin-legend { color: rgba(244,239,230,0.78); }
+
+    .visual-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+    .visual-tag { color: var(--accent); font-weight: 500; }
+    .visual-coords {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      opacity: 0.72;
+    }
+    .pin-legend {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9.5px;
+      color: var(--muted);
+    }
+    .dot {
+      display: inline-block;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      margin-right: 4px;
+    }
+
+    .card-body {
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+    .card h3 {
+      font-family: 'Instrument Serif', serif;
+      font-size: 26px;
+      font-weight: 400;
+      line-height: 1.08;
+      margin-bottom: 10px;
+      letter-spacing: -0.01em;
+    }
+    .card p {
+      font-size: 13.5px;
+      color: var(--muted);
+      line-height: 1.55;
+      margin-bottom: 22px;
+      flex: 1;
+    }
+    .card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 16px;
+      border-top: 1px solid var(--line);
+    }
+    .price {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 16px;
+      font-weight: 500;
+    }
+    .card-btn {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 9px 14px;
+      border: 1px solid var(--ink);
+      background: transparent;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .card-btn:hover { background: var(--ink); color: var(--bg); }
+    .card-btn.live {
+      background: var(--ink);
+      color: var(--bg);
+    }
+    .card-btn.live:hover { background: var(--accent); border-color: var(--accent); }
+
+    /* About / Trust Note */
+    .about-strip {
+      border-top: 1px solid var(--line);
+      padding: 40px 0;
+      display: grid;
+      grid-template-columns: 0.35fr 0.65fr;
+      gap: 32px;
+      align-items: start;
+    }
+    .about-strip p {
+      font-size: 14.5px;
+      color: var(--muted);
+      max-width: 620px;
+      line-height: 1.65;
+    }
+
+    /* Newsletter Band */
+    .band {
+      border-top: 1px solid var(--line-strong);
+      border-bottom: 1px solid var(--line-strong);
+      padding: 56px 0;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      align-items: center;
+    }
+    .band h2 {
+      font-family: 'Instrument Serif', serif;
+      font-size: 40px;
+      font-weight: 400;
+      line-height: 1.02;
+      margin-bottom: 10px;
+    }
+    .band p { font-size: 14px; color: var(--muted); }
+    .news-form {
+      display: flex;
+      gap: 0;
+      border: 1px solid var(--ink);
+      background: var(--paper);
+    }
+    .news-form input {
+      flex: 1;
+      border: none;
+      background: transparent;
+      padding: 15px 16px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      outline: none;
+    }
+    .news-form button {
+      padding: 15px 24px;
+      border: none;
+      border-left: 1px solid var(--ink);
+      background: var(--ink);
+      color: var(--bg);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      cursor: pointer;
+    }
+    .news-form button:hover { background: var(--accent); }
+    .news-msg {
+      margin-top: 10px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      display: none;
+    }
+
+    /* Footer */
+    footer {
+      padding: 36px 0 48px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: var(--muted);
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .footer-links { display: flex; gap: 20px; }
+    .footer-links a:hover { color: var(--ink); }
+
+    /* Modal */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(24, 23, 21, 0.65);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 100;
+    }
+    .overlay.open { display: flex; }
+    .modal {
+      background: var(--paper);
+      border: 1px solid var(--ink);
+      width: 100%;
+      max-width: 440px;
+      padding: 32px;
+      position: relative;
+    }
+    .close-x {
+      position: absolute;
+      top: 16px;
+      right: 18px;
+      background: none;
+      border: none;
+      font-size: 22px;
+      cursor: pointer;
+    }
+    .modal h3 {
+      font-family: 'Instrument Serif', serif;
+      font-size: 32px;
+      font-weight: 400;
+      line-height: 1.05;
+      margin: 6px 0 10px;
+    }
+    .modal p { font-size: 13.5px; color: var(--muted); margin-bottom: 20px; }
+    .modal input {
+      width: 100%;
+      padding: 13px;
+      border: 1px solid var(--ink);
+      background: var(--bg);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      margin-bottom: 12px;
+    }
+    .status-msg {
+      display: none;
+      margin-top: 12px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: var(--olive);
+    }
+
+    @media (max-width: 960px) {
+      .grid { grid-template-columns: repeat(2, 1fr); }
+      .hero, .about-strip, .band { grid-template-columns: 1fr; gap: 24px; }
+      .hero { padding: 56px 0 44px; }
+      .hero-side { border-left: none; padding-left: 0; border-top: 1px solid var(--line); padding-top: 20px; }
+    }
+    @media (max-width: 640px) {
+      .wrap { padding: 0 20px; }
+      .grid { grid-template-columns: 1fr; }
+      .nav { grid-template-columns: auto auto; justify-content: space-between; }
+      .nav-left { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <div class="nav-left">
+      <a href="#catalog">Maps</a>
+      <a href="blog.html">Field Notes</a>
+    </div>
+    <a href="index.html" class="brand">Pin <em>&amp;</em> Foil</a>
+    <div class="nav-right">
+      <a href="contact.html">Contact</a>
+      <button class="btn" style="padding:8px 14px;font-size:10px;" id="navVaultBtn">Vault · ₹699</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <div>
+      <div class="eyebrow">2026 Field Editions</div>
+      <h1>Maps from trips we took.<br><em>Scams</em> we dodged.</h1>
+    </div>
+    <div class="hero-side">
+      <p>Google Maps pin lists paired with 1-page printable cheat sheets—airport pickup hacks, realistic local fare ranges, and cafés where the food actually holds up.</p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <a href="#catalog" class="btn">Browse Maps</a>
+        <a href="blog.html" class="btn btn-outline">Read Notes</a>
+      </div>
+      <div class="hero-note">
+        No sponsored pins. No affiliate kickbacks.<br>
+        Built to save 6 hours of cross-checking Reddit before you land.
+      </div>
+    </div>
+  </section>
+
+  <section id="catalog">
+    <div class="toolbar">
+      <div class="tabs">
+        <button class="tab active" data-filter="all">All Packs</button>
+        <button class="tab" data-filter="sea">Southeast Asia</button>
+        <button class="tab" data-filter="india">India</button>
+        <button class="tab" data-filter="japan">Japan</button>
+        <button class="tab" data-filter="bundle">Bundles</button>
+      </div>
+      <div class="count" id="resultCount">13 editions</div>
+    </div>
+    <div class="grid" id="productGrid"></div>
+  </section>
+
+  <section class="about-strip">
+    <div class="eyebrow" style="margin-bottom:0;">Why This Exists</div>
+    <p>Every travel blog is 4,000 words of filler to hide a single taxi tip. Pin &amp; Foil is the opposite: just the saved Google Maps link, the exact streets to avoid, and a tight 1-page PDF you can screenshot before boarding.</p>
+  </section>
+
+  <section class="band" id="newsletter">
+    <div>
+      <div class="eyebrow">Dispatch</div>
+      <h2>New maps &amp; fare alerts.</h2>
+      <p>One short email whenever a new city map drops or a 2026 airport rule changes.</p>
+    </div>
+    <div>
+      <!-- Replace YOUR_BUTTONDOWN_USER with your real Buttondown username -->
+      <form class="news-form" id="newsForm" action="https://buttondown.com/api/emails/embed-subscribe/YOUR_BUTTONDOWN_USER" method="POST">
+        <input type="email" name="email" placeholder="you@example.com" required />
+        <button type="submit">Subscribe</button>
+      </form>
+      <div class="news-msg" id="newsMsg"></div>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap">
+  <span>© 2026 Pin &amp; Foil</span>
+  <div class="footer-links">
+    <a href="blog.html">Field Notes</a>
+    <a href="contact.html">Contact</a>
+    <a href="mailto:hello.pinandfoil@gmail.com">hello.pinandfoil@gmail.com</a>
+  </div>
+</footer>
+
+<div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal">
+    <button class="close-x" id="closeModalBtn" aria-label="Close modal">&times;</button>
+    <div class="eyebrow" style="margin-bottom:6px;">Early Access Drop</div>
+    <h3 id="modalTitle">Coming Soon</h3>
+    <p>Leave your email to get the Google Maps list + 1-page PDF link at launch pricing (<strong id="modalPrice">₹149</strong>).</p>
+    <!-- Replace YOUR_FORMSPREE_ID with your real Formspree form ID -->
+    <form id="leadForm" action="https://formspree.io/f/YOUR_FORMSPREE_ID" method="POST">
+      <input type="hidden" name="pack" id="leadPackInput" value="" />
+      <input type="email" name="email" id="leadEmail" placeholder="you@example.com" required />
+      <button type="submit" class="btn" style="width:100%;">Reserve My Copy</button>
+    </form>
+    <div class="status-msg" id="leadStatus"></div>
+  </div>
+</div>
+
+<script>
+  const packs = [
+    {
+      title: "Bali Unscammed (6-Day Master Map)",
+      cats: ["sea"],
+      visual: "sea",
+      photo: "images/bali.jpg",
+      photoAlt: "Rice terraces and palm trees in Ubud, Bali",
+      tag: "Live · Flagship",
+      coords: "8.4095° S, 115.1889° E",
+      pins: "23 Pins",
+      price: "₹249",
+      legend: "map",
+      checkoutUrl: "https://topmate.io/pin_foil/2484500?utm_source=topmate&utm_medium=share&utm_campaign=service&utm_term=5_service_2484500",
+      desc: "Ubud, Seminyak, Nusa Penida & Uluwatu—plus Departures-level Bluebird rules, 2026 ferry ranges, and local warung prices."
+    },
+    {
+      title: "North Vietnam Street Food Map",
+      cats: ["sea"],
+      visual: "sea",
+      photo: "images/north-vietnam.jpg",
+      photoAlt: "Lantern-lit street in Hanoi Old Quarter, Vietnam",
+      tag: "Live · SE Asia",
+      coords: "21.0285° N, 105.8542° E",
+      pins: "28 Pins",
+      price: "₹249",
+      legend: "map",
+      checkoutUrl: "https://topmate.io/pin_foil/2484620?utm_source=topmate&utm_medium=share&utm_campaign=service&utm_term=5_service_2484620",
+      desc: "Hanoi, Ha Long Bay & Ninh Binh. Where to eat phở without the tourist markup, safe pickup spots, and fair transfer ranges."
+    },
+    {
+      title: "Phu Quoc Skip-the-Trap Map",
+      cats: ["sea"],
+      visual: "sea",
+      photo: "images/phu-quoc.jpg",
+      photoAlt: "Sunset Town coastline in Phu Quoc, Vietnam",
+      tag: "Live · SE Asia",
+      coords: "10.2899° N, 103.9840° E",
+      pins: "14 Pins",
+      price: "₹199",
+      legend: "map",
+      checkoutUrl: "https://topmate.io/pin_foil/2484618?utm_source=topmate&utm_medium=share&utm_campaign=service&utm_term=5_service_2484618",
+      desc: "Duong Dong, Sunset Town, Grand World & VinWonders routed cleanly with verified 2026 PQC airport fares."
+    },
+    {
+      title: "Krabi & Phuket Airport + Ferry Sheet",
+      cats: ["sea"],
+      visual: "sea",
+      photo: "images/krabi-phuket.jpg",
+      photoAlt: "Limestone cliffs and longtail boats at Railay Beach, Krabi",
+      tag: "Live · Thailand",
+      coords: "8.0863° N, 98.9063° E",
+      pins: "14 Pins",
+      price: "₹199",
+      legend: "map",
+      checkoutUrl: "https://topmate.io/pin_foil/2484615?utm_source=topmate&utm_medium=share&utm_campaign=service&utm_term=5_service_2484615",
+      desc: "KBV & HKT 2026 transfer benchmarks (Ao Nang, Railay, Patong, Karon), 100 THB Smart Bus rules, and meter surcharge alerts."
+    },
+    {
+      title: "Complete Vietnam Bundle",
+      cats: ["sea", "bundle"],
+      visual: "bundle",
+      photo: "images/vietnam-bundle.jpg",
+      photoAlt: "Boats moored in Ha Long Bay, Vietnam",
+      tag: "Coming Soon · Bundle",
+      coords: "HANOI · HA LONG · PHU QUOC",
+      pins: "42 Pins",
+      price: "₹349",
+      legend: "map",
+      checkoutUrl: "",
+      desc: "Both Vietnam Google Maps lists (28 + 14 pins) plus both printable 1-page anti-scam PDFs in one drop."
+    },
+    {
+      title: "Delhi NCR Verified Café Map",
+      cats: ["india"],
+      visual: "india",
+      photo: "images/delhi-cafe.jpg",
+      photoAlt: "Specialty coffee cup on a wooden table in a café",
+      tag: "Coming Soon · India",
+      coords: "28.4595° N, 77.0266° E",
+      pins: "26 Pins",
+      price: "₹149",
+      legend: "map",
+      checkoutUrl: "",
+      desc: "CyberHub, South Delhi & Dwarka—only cafés where the WiFi actually held up and power outlets weren't taped over."
+    },
+    {
+      title: "Old Delhi Street Food Trail",
+      cats: ["india"],
+      visual: "india",
+      photo: "images/old-delhi.jpg",
+      photoAlt: "Spices and street food stalls in Old Delhi",
+      tag: "Coming Soon · India",
+      coords: "28.6562° N, 77.2410° E",
+      pins: "18 Pins",
+      price: "₹149",
+      legend: "map",
+      checkoutUrl: "",
+      desc: "Chandni Chowk walking route with high-turnover heritage spots, exact metro exits, and hygiene notes."
+    },
+    {
+      title: "Bengaluru Indiranagar & Koramangala",
+      cats: ["india"],
+      visual: "india",
+      photo: "images/bengaluru.jpg",
+      photoAlt: "Tree-lined café street in Bengaluru",
+      tag: "Coming Soon · India",
+      coords: "12.9716° N, 77.6412° E",
+      pins: "24 Pins",
+      price: "₹149",
+      legend: "map",
+      checkoutUrl: "",
+      desc: "Coffee, sourdough, pizza & casual date spots mapped tightly enough to walk between them."
+    },
+    {
+      title: "Goa Quiet South vs. North Map",
+      cats: ["india"],
+      visual: "india",
+      photo: "images/goa.jpg",
+      photoAlt: "Quiet sandy beach lined with coconut palms in South Goa",
+      tag: "Coming Soon · India",
+      coords: "15.2993° N, 74.1240° E",
+      pins: "22 Pins",
+      price: "₹199",
+      legend: "map",
+      checkoutUrl: "",
+      desc: "Two separate layers so you never mix up calm beach cafés with packed tourist strips."
+    },
+    {
+      title: "Jaipur 48-Hour Photo & Food Route",
+      cats: ["india"],
+      visual: "india",
+      photo: "images/jaipur.jpg",
+      photoAlt: "Pink sandstone facade of Hawa Mahal in Jaipur",
+      tag: "Coming Soon · India",
+      coords: "26.9124° N, 75.7873° E",
+      pins: "16 Pins",
+      price: "₹199",
+      legend: "map",
+      checkoutUrl: "",
+      desc: "Early-morning timings, skip-the-guide viewpoints, and local thali spots without commission traps."
+    },
+    {
+      title: "Kyoto & Tokyo First-Timer Pack",
+      cats: ["japan"],
+      visual: "japan",
+      photo: "images/japan.jpg",
+      photoAlt: "Traditional wooden alley in Kyoto, Japan",
+      tag: "Coming Soon · Japan",
+      coords: "35.6762° N, 139.6503° E",
+      pins: "34 Pins",
+      price: "₹299",
+      legend: "map",
+      checkoutUrl: "",
+      desc: "Transit-smart neighborhood pins, late-night konbini hacks, and spots that don't need reservations a month out."
+    },
+    {
+      title: "Zero-Scam Asia Universal Sheet",
+      cats: ["sea"],
+      visual: "pdf",
+      photo: "images/asia-pdf.jpg",
+      photoAlt: "Open passport and printed map flat lay on a table",
+      tag: "Coming Soon · PDF",
+      coords: "UNIVERSAL · A4 PRINTABLE",
+      pins: "1-Page PDF",
+      price: "₹99",
+      legend: "pdf",
+      checkoutUrl: "",
+      desc: "Airport taxi rules, eSIM/IMEI checklist, dynamic currency conversion traps, and an offline backup sheet."
+    },
+    {
+      title: "All-Access Map Vault (11 Maps + PDF)",
+      cats: ["bundle"],
+      visual: "bundle",
+      photo: "images/vault.jpg",
+      photoAlt: "Overhead flat lay of travel journals, camera, and maps",
+      tag: "Coming Soon · Best Value",
+      coords: "ALL REGIONS · LIFETIME",
+      pins: "219 Pins",
+      price: "₹699",
+      legend: "map",
+      checkoutUrl: "",
+      desc: "Every individual city map plus the Universal Scam Sheet and all future 2026–2027 city updates."
+    }
+  ];
+
+  const grid = document.getElementById('productGrid');
+  const countEl = document.getElementById('resultCount');
+
+  function isLiveUrl(url) {
+    return Boolean(url && url.startsWith('http'));
+  }
+
+  function render(filter = 'all') {
+    const list = filter === 'all' ? packs : packs.filter(p => p.cats.includes(filter));
+    countEl.textContent = `${list.length} edition${list.length === 1 ? '' : 's'}`;
+    grid.innerHTML = list.map(p => {
+      const globalIdx = packs.indexOf(p);
+      const live = isLiveUrl(p.checkoutUrl);
+      const legendHtml = p.legend === 'pdf'
+        ? `<span>PDF · 1 Page · Printable</span>`
+        : `<span><i class="dot" style="background:#B85D32"></i>Food</span>
+           <span><i class="dot" style="background:#30473F"></i>Café</span>
+           <span><i class="dot" style="background:#8B2626"></i>Caution</span>`;
+      const photoHtml = p.photo
+        ? `<img class="card-photo" src="${p.photo}" alt="${p.photoAlt}" loading="lazy" onerror="this.nextElementSibling.remove(); this.parentElement.classList.remove('has-photo'); this.remove();" />
+           <div class="card-scrim"></div>`
+        : '';
+      const actionHtml = live
+        ? `<button class="card-btn live" data-index="${globalIdx}">Buy Now →</button>`
+        : `<span class="card-btn" style="opacity:0.5;cursor:default;pointer-events:none;">Coming Soon</span>`;
+      return `
+        <article class="card">
+          <div class="card-visual ${p.visual} ${p.photo ? 'has-photo' : ''}">
+            ${photoHtml}
+            <div class="visual-top">
+              <span class="visual-tag">${p.tag}</span>
+              <span>${p.pins}</span>
+            </div>
+            <div class="visual-coords">${p.coords}</div>
+            <div class="pin-legend">${legendHtml}</div>
+          </div>
+          <div class="card-body">
+            <h3>${p.title}</h3>
+            <p>${p.desc}</p>
+            <div class="card-footer">
+              <span class="price">${p.price}</span>
+              ${actionHtml}
+            </div>
+          </div>
+        </article>
+      `;
+    }).join('');
+  }
+
+  grid.addEventListener('click', e => {
+    const btn = e.target.closest('.card-btn');
+    if (!btn) return;
+    const pack = packs[Number(btn.dataset.index)];
+    if (!pack) return;
+    if (isLiveUrl(pack.checkoutUrl)) {
+      window.open(pack.checkoutUrl, '_blank', 'noopener');
+    } else {
+      openModal(pack.title, pack.price);
+    }
+  });
+
+  document.querySelectorAll('.tab').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.tab').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      render(btn.dataset.filter);
+    });
+  });
+
+  document.getElementById('navVaultBtn').addEventListener('click', () => {
+    openModal('All-Access Map Vault (11 Maps + PDF)', '₹699');
+  });
+
+  function openModal(title, price) {
+    document.getElementById('modalTitle').textContent = title;
+    document.getElementById('modalPrice').textContent = price;
+    document.getElementById('leadPackInput').value = `${title} (${price})`;
+    document.getElementById('leadForm').style.display = 'block';
+    document.getElementById('leadStatus').style.display = 'none';
+    document.getElementById('leadEmail').value = '';
+    document.getElementById('overlay').classList.add('open');
+    document.getElementById('leadEmail').focus();
+  }
+
+  function closeModal() {
+    document.getElementById('overlay').classList.remove('open');
+  }
+
+  document.getElementById('closeModalBtn').addEventListener('click', closeModal);
+  document.getElementById('overlay').addEventListener('click', e => {
+    if (e.target.id === 'overlay') closeModal();
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') closeModal();
+  });
+
+  document.getElementById('leadForm').addEventListener('submit', async e => {
+    e.preventDefault();
+    const form = e.target;
+    const status = document.getElementById('leadStatus');
+    try {
+      const res = await fetch(form.action, {
+        method: 'POST',
+        body: new FormData(form),
+        headers: { 'Accept': 'application/json' }
+      });
+      if (res.ok) {
+        form.style.display = 'none';
+        status.style.color = '#30473F';
+        status.textContent = '✓ Saved. We’ll send the map link & launch discount to your inbox.';
+        status.style.display = 'block';
+      } else {
+        status.style.color = '#8B2626';
+        status.textContent = 'Could not submit yet — replace YOUR_FORMSPREE_ID in index.html.';
+        status.style.display = 'block';
+      }
+    } catch {
+      status.style.color = '#8B2626';
+      status.textContent = 'Network error. Please try again.';
+      status.style.display = 'block';
+    }
+  });
+
+  document.getElementById('newsForm').addEventListener('submit', async e => {
+    e.preventDefault();
+    const form = e.target;
+    const msg = document.getElementById('newsMsg');
+    try {
+      const res = await fetch(form.action, {
+        method: 'POST',
+        body: new FormData(form),
+        headers: { 'Accept': 'application/json' }
+      });
+      if (res.ok) {
+        form.reset();
+        msg.style.color = '#30473F';
+        msg.textContent = '✓ Subscribed. Check your inbox for confirmation.';
+        msg.style.display = 'block';
+      } else {
+        msg.style.color = '#8B2626';
+        msg.textContent = 'Replace YOUR_BUTTONDOWN_USER with your active Buttondown handle.';
+        msg.style.display = 'block';
+      }
+    } catch {
+      msg.style.color = '#8B2626';
+      msg.textContent = 'Network error. Please try again.';
+      msg.style.display = 'block';
+    }
+  });
+
+  render();
+</script>
+</body>
+</html>
